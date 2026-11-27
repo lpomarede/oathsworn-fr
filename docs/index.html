@@ -40,7 +40,7 @@ h3{font-size:20px;color:var(--gold-hi);margin:0 0 6px}
 .btn svg{width:20px;height:20px;flex:none}
 
 /* ---------- En-tête ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:center;isolation:isolate}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;text-align:center;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/chapter_21.webp) center 35%/cover no-repeat;
   animation:slowzoom 30s ease-in-out infinite alternate}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
@@ -120,6 +120,21 @@ summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:24px;co
 details[open] summary::after{content:"–"}
 details p{margin:0 0 14px;color:var(--muted)}
 
+/* ---------- Formulaire ---------- */
+.contact{max-width:680px;margin:36px auto 0;text-align:left;display:grid;gap:16px}
+.contact .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact label{display:grid;gap:6px;font-size:16px;font-weight:700}
+.contact small{font-weight:400;color:var(--muted)}
+.contact input,.contact select,.contact textarea{font:inherit;font-size:17px;font-weight:400;color:var(--text);background:var(--panel);
+  border:1px solid var(--line);border-radius:6px;padding:11px 13px;width:100%}
+.contact textarea{resize:vertical}
+.contact input:focus,.contact select:focus,.contact textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #c9a45c33}
+.contact button{justify-self:start;border:0;cursor:pointer}
+.contact button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.formstatus{margin:0;min-height:1.5em;font-size:17px}
+.formstatus.ok{color:#9fd18b}.formstatus.err{color:#f0a070}
+
 footer{border-top:1px solid var(--line);padding:40px 0 56px;text-align:center;color:var(--muted);font-size:16px}
 footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
 
@@ -138,6 +153,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
   .stat:nth-child(3){border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .steps{grid-template-columns:1fr}
+  .contact .row{grid-template-columns:1fr}
   .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
@@ -153,14 +169,14 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
   <div class="wrap">
     <img class="logo" src="img/logo.webp" alt="Oathsworn: Into the Deepwood">
     <h1>La campagne, <strong>entièrement en français</strong></h1>
-    <p class="tag">Narration vocale, ambiance sonore, journal lu à voix haute et cartes Événement traduites : l'application de narration d'Oathsworn, pour jouer en français autour de la table.</p>
+    <p class="tag">Narration vocale, ambiance sonore, journal lu à voix haute, cartes Événement traduites et vidéos de règles doublées : l'application de narration d'Oathsworn, pour jouer en français autour de la table.</p>
     <div class="ctas">
       <a class="btn btn-gold" href="https://github.com/lpomarede/oathsworn-fr/releases/latest/download/Oathsworn-FR.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
         Télécharger pour Android</a>
       <a class="btn btn-ghost" href="#demo">Voir la démo</a>
     </div>
-    <div class="dlmeta">Version 1.0 · gratuite · 1,5 Go · Android 5 et plus</div>
+    <div class="dlmeta">Version 1.1 · gratuite · 1,6 Go · Android 5 et plus</div>
     <div class="authorized">Projet de fan réalisé avec l'aimable autorisation de Shadowborne Games</div>
   </div>
   <div class="scrollhint" aria-hidden="true">⌄</div>
@@ -171,7 +187,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
     <div class="stat"><b>22</b><span>chapitres, dont le 11.5</span></div>
     <div class="stat"><b>195</b><span>entrées du journal lues</span></div>
     <div class="stat"><b>83</b><span>cartes Événement</span></div>
-    <div class="stat"><b>100 %</b><span>en français</span></div>
+    <div class="stat"><b>18</b><span>vidéos de règles doublées</span></div>
   </div>
 </div>
 
@@ -229,6 +245,22 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
 </section>
 
 <section class="alt">
+  <div class="wrap feature rev">
+    <div class="phone"><img src="img/ecran_tuto.webp" alt="Une vidéo du tutoriel doublée en français" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Tutoriel</p>
+      <h2>Les règles expliquées en vidéo, en français</h2>
+      <p class="lead">Les 18 vidéos du tutoriel de l'application sont doublées en français, avec la musique d'origine.</p>
+      <ul>
+        <li>Mise en place, Histoire, Rencontre, déplacements, attaques, cartes de Force, mode Action Rapide…</li>
+        <li>Le vocabulaire suit le livre de règles français : Veilleurs, grand ennemi, ligne de vue, attaque en chaîne…</li>
+        <li>Les sous-titres français s'affichent pendant la vidéo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap center">
     <p class="eyebrow">La campagne</p>
     <h2>Vingt et un chapitres à vivre</h2>
@@ -246,7 +278,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
   </div>
 </section>
 
-<section id="demo">
+<section class="alt" id="demo">
   <div class="wrap center">
     <p class="eyebrow">Démo</p>
     <h2>Écoutez plutôt</h2>
@@ -255,7 +287,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
   </div>
 </section>
 
-<section class="alt" id="installation">
+<section id="installation">
   <div class="wrap center">
     <p class="eyebrow">Installation</p>
     <h2>Prêt en quatre étapes</h2>
@@ -269,11 +301,11 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
     <p style="margin-top:36px"><a class="btn btn-gold" href="https://github.com/lpomarede/oathsworn-fr/releases/latest/download/Oathsworn-FR.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
       Télécharger l'APK</a></p>
-    <p class="dlmeta" style="text-shadow:none;color:var(--muted)">SHA-256 : <code style="font-size:12px;word-break:break-all">6b0ace33d78023406228a485fc2790b8119219e19b07e585bd538d1b371953bb</code></p>
+    <p class="dlmeta" style="text-shadow:none;color:var(--muted)">SHA-256 : <code style="font-size:12px;word-break:break-all">e0711a40b1532b6e90d28f1846437687f8f96bfb8ac9910364aa83d13a67439f</code></p>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="center"><p class="eyebrow">Questions</p><h2>Questions fréquentes</h2></div>
     <div class="faq">
@@ -288,10 +320,56 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
       <details><summary>Ma campagne en cours sera-t-elle conservée ?</summary>
         <p>Pas celle de l'application anglaise : il faut la désinstaller, ce qui efface sa sauvegarde. Notez votre chapitre en cours, puis reprenez-le dans la version française.</p></details>
       <details><summary>J'ai trouvé une erreur, comment la signaler ?</summary>
-        <p>Répondez dans le fil BoardGameGeek de la traduction, en indiquant le chapitre et si possible la section.</p></details>
+        <p>Utilisez le <a href="#contact">formulaire ci-dessous</a>, en indiquant le chapitre et si possible la section.</p></details>
     </div>
   </div>
 </section>
+
+<section id="contact">
+  <div class="wrap center">
+    <p class="eyebrow">Contact</p>
+    <h2>Une erreur, une suggestion ?</h2>
+    <p class="lead">Une faute, une phrase mal lue, une idée d'amélioration : écrivez-moi, je lis tous les messages.</p>
+    <form class="contact" id="contactForm" action="https://formsubmit.co/c6c18ec5f5192e0fa0dc674cef776623" method="POST">
+      <input type="hidden" name="_subject" value="Oathsworn FR : nouveau message du site">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Votre nom ou pseudo<input type="text" name="nom" maxlength="80"></label>
+        <label><span>Votre e-mail <small>(facultatif, pour une réponse)</small></span><input type="email" name="email" maxlength="120"></label>
+      </div>
+      <label>Sujet
+        <select name="sujet">
+          <option>Erreur de traduction</option>
+          <option>Problème de voix ou de son</option>
+          <option>Problème technique</option>
+          <option>Suggestion</option>
+          <option>Autre</option>
+        </select></label>
+      <label><span>Où ? <small>(chapitre, section, entrée du journal, carte, vidéo…)</small></span><input type="text" name="emplacement" maxlength="120"></label>
+      <label>Votre message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+      <button class="btn btn-gold" type="submit">Envoyer</button>
+      <p class="formstatus" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+(function(){
+  var f=document.getElementById('contactForm'), st=document.getElementById('formStatus');
+  if(!f||!window.fetch) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button'); b.disabled=true; st.className='formstatus'; st.textContent='Envoi en cours…';
+    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
+      .then(function(){f.reset();st.className='formstatus ok';st.textContent='Merci ! Votre message a bien été envoyé.';})
+      .catch(function(){st.className='formstatus err';st.textContent="L'envoi a échoué. Réessayez dans un moment.";})
+      .then(function(){b.disabled=false;});
+  });
+})();
+</script>
 
 <footer>
   <div class="wrap">

@@ -7,6 +7,7 @@ Traduction française de l'application de narration d'**Oathsworn: Into the Deep
 - **Le journal en français**, ouvert à l'entrée demandée par le chapitre et lu à voix haute.
 - **Les cartes Événement** de la Ville et du Bois Sans Fin, traduites.
 - **Les livres de règles**, consultables sans quitter le chapitre.
+- **Les 18 vidéos du tutoriel doublées en français**, avec sous-titres et musique d'origine.
 
 ## Téléchargement
 
@@ -23,5 +24,7 @@ Toutes les versions sont dans l'onglet [Releases](https://github.com/lpomarede/o
 Les mises à jour de la version française s'installent par-dessus sans perdre votre progression.
 
 ---
+
+Une erreur, une suggestion ? Écrivez-moi via le [formulaire du site](https://lpomarede.github.io/oathsworn-fr/#contact).
 
 Version française (fan made) par Laurent POMAREDE. *Oathsworn*, ses textes et ses illustrations sont la propriété intellectuelle de Shadowborne Games.
