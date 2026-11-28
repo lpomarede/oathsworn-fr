@@ -17,7 +17,7 @@ Toutes les versions sont dans l'onglet [Releases](https://github.com/lpomarede/o
 
 ## Installation
 
-1. Désinstallez l'application officielle Oathsworn. Attention : sa progression enregistrée est perdue.
+1. Désinstallez l'application officielle anglaise Oathsworn. Attention : sa progression enregistrée est perdue. La version allemande peut rester installée.
 2. Ouvrez l'APK téléchargé et autorisez l'installation quand Android le demande.
 3. Si Play Protect affiche un avertissement, choisissez « Installer quand même ».
 
