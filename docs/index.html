@@ -81,7 +81,7 @@ h3{font-size:20px;color:var(--gold-hi);margin:0 0 6px}
 
 /* ---------- Chiffres ---------- */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
 .stat{padding:28px 8px}
 .stat b{display:block;font-family:Cinzel,serif;font-size:clamp(30px,5vw,46px);color:var(--gold-hi);line-height:1}
 .stat span{font-size:15px;color:var(--muted)}
@@ -171,7 +171,8 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
 @media (max-width:560px){
   body{font-size:18px}
   .stats .wrap{grid-template-columns:1fr 1fr}
-  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(3),.stat:nth-child(5){border-left:0}
+  .stat:nth-child(5){grid-column:span 2}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .steps{grid-template-columns:1fr}
   .contact .row{grid-template-columns:1fr}
@@ -210,6 +211,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
     <div class="stat"><b>195</b><span>entrées du journal lues</span></div>
     <div class="stat"><b>83</b><span>cartes Événement</span></div>
     <div class="stat"><b>18</b><span>vidéos de règles doublées</span></div>
+    <div class="stat"><b>28 h</b><span>de narration et de journal lus</span></div>
   </div>
 </div>
 
