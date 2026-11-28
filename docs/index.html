@@ -53,6 +53,12 @@ h3{font-size:20px;color:var(--gold-hi);margin:0 0 6px}
 .hero .tag{color:#d9ccb3;max-width:620px;margin:0 auto 32px;text-shadow:0 2px 10px #000}
 .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .dlmeta{margin-top:16px;font-size:15px;color:#cbbd9f;text-shadow:0 1px 6px #000}
+.dlcount{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:16px;color:#d9ccb3;text-shadow:0 1px 6px #000}
+.dlcount[hidden]{display:none}
+.dlcount::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--ember)}
+.dlcount b{font-family:Cinzel,serif;font-weight:700;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.hero .dlcount{display:flex;justify-content:center}
+.hero .dlcount[hidden]{display:none}
 .authorized{display:inline-block;margin-top:26px;font-size:15px;color:#d9ccb3;border:1px solid #c9a45c55;background:#0f0d0a99;
   padding:6px 16px;border-radius:999px}
 .scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:26px;animation:bob 2s infinite}
@@ -177,6 +183,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
       <a class="btn btn-ghost" href="#demo">Voir la démo</a>
     </div>
     <div class="dlmeta">Version 1.1 · gratuite · 1,6 Go · Android 5 et plus</div>
+    <div class="dlcount" hidden><b data-dl-count></b> téléchargements</div>
     <div class="authorized">Projet de fan réalisé avec l'aimable autorisation de Shadowborne Games</div>
   </div>
   <div class="scrollhint" aria-hidden="true">⌄</div>
@@ -301,6 +308,7 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
     <p style="margin-top:36px"><a class="btn btn-gold" href="https://github.com/lpomarede/oathsworn-fr/releases/latest/download/Oathsworn-FR.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
       Télécharger l'APK</a></p>
+    <div class="dlcount" hidden style="text-shadow:none;color:var(--muted)"><b data-dl-count></b> téléchargements</div>
     <p class="dlmeta" style="text-shadow:none;color:var(--muted)">SHA-256 : <code style="font-size:12px;word-break:break-all">e0711a40b1532b6e90d28f1846437687f8f96bfb8ac9910364aa83d13a67439f</code></p>
   </div>
 </section>
@@ -356,6 +364,35 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
 </section>
 
 <script>
+/* Compteur public : somme des download_count de l'APK sur toutes les releases GitHub.
+   API sans jeton (60 requêtes/h par visiteur) ; résultat gardé 30 min dans le navigateur. */
+(function(){
+  var API='https://api.github.com/repos/lpomarede/oathsworn-fr/releases?per_page=100', KEY='dlcount', TTL=30*60*1000;
+  function show(n){
+    if(typeof n!=='number'||n<1) return;
+    var txt=n.toLocaleString('fr-FR');
+    document.querySelectorAll('[data-dl-count]').forEach(function(el){
+      el.textContent=txt;
+      var box=el.parentNode; box.hidden=false;
+      if(n===1) box.lastChild.textContent=' téléchargement';
+    });
+  }
+  var cached=null;
+  try{cached=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(cached&&typeof cached.n==='number') show(cached.n);
+  if(cached&&Date.now()-cached.t<TTL) return;
+  if(!window.fetch) return;
+  fetch(API,{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(rels){
+      var n=0;
+      rels.forEach(function(r){(r.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count||0;});});
+      try{localStorage.setItem(KEY,JSON.stringify({n:n,t:Date.now()}));}catch(e){}
+      show(n);
+    })
+    .catch(function(){});
+})();
+
 (function(){
   var f=document.getElementById('contactForm'), st=document.getElementById('formStatus');
   if(!f||!window.fetch) return;
