@@ -367,14 +367,13 @@ footer .thanks{color:var(--text);font-size:18px;margin-bottom:8px}
 /* Compteur public : somme des download_count de l'APK sur toutes les releases GitHub.
    API sans jeton (60 requêtes/h par visiteur) ; résultat gardé 30 min dans le navigateur. */
 (function(){
-  var API='https://api.github.com/repos/lpomarede/oathsworn-fr/releases?per_page=100', KEY='dlcount', TTL=30*60*1000;
+  var API='https://api.github.com/repos/lpomarede/oathsworn-fr/releases?per_page=100', KEY='dlcount', TTL=30*60*1000, MIN=50; /* affiché seulement à partir de MIN */
   function show(n){
-    if(typeof n!=='number'||n<1) return;
+    if(typeof n!=='number'||n<MIN) return;
     var txt=n.toLocaleString('fr-FR');
     document.querySelectorAll('[data-dl-count]').forEach(function(el){
       el.textContent=txt;
-      var box=el.parentNode; box.hidden=false;
-      if(n===1) box.lastChild.textContent=' téléchargement';
+      el.parentNode.hidden=false;
     });
   }
   var cached=null;
